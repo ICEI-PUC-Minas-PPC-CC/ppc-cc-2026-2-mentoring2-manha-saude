@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sala de teleconsulta: estudo 3D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F1F0E8; --panel:#FAF8F2; --ink:#2E3A31; --muted:#5F6B60; --line:#DCD6C6;
+  --accent:#6F8E68; --accent-ink:#FFFFFF; --focus:#C9867A; --scene:#E7E4D9;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  font-family:"Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1C211D; --panel:#232A25; --ink:#E8EADF; --muted:#A9B2A6; --line:#37413A;
+    --accent:#9DB894; --accent-ink:#17201A; --focus:#E0A89E; --scene:#262D28;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1C211D; --panel:#232A25; --ink:#E8EADF; --muted:#A9B2A6; --line:#37413A;
+  --accent:#9DB894; --accent-ink:#17201A; --focus:#E0A89E; --scene:#262D28;
+}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;height:100%;background:var(--bg);color:var(--ink)}
+.app{display:grid;grid-template-columns:360px 1fr;height:100%}
+aside{background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;padding:28px 26px 36px}
+main{position:relative;min-height:0;min-width:0}
+#view{position:absolute;inset:0}
+#view canvas{display:block;touch-action:none}
+h1{font-size:1.6rem;line-height:1.15;margin:0 0 8px;font-weight:700}
+.sub{color:var(--muted);margin:0 0 20px;font-size:.95rem;line-height:1.5;max-width:34ch}
+h2{font-size:1rem;margin:26px 0 10px}
+.views{display:flex;gap:6px;flex-wrap:wrap}
+button.v{font:inherit;font-size:.92rem;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+button.v[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+label.t{display:flex;gap:10px;align-items:center;margin:10px 0;font-size:.95rem;cursor:pointer}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent);margin:0}
+.range{margin-top:14px;font-size:.95rem}
+.range div{display:flex;justify-content:space-between;margin-bottom:6px}
+.range output{color:var(--muted)}
+.range input{width:100%;accent-color:var(--accent)}
+dl{margin:0;font-size:.92rem;line-height:1.5}
+dt{font-weight:700;margin-top:14px}
+dt:first-child{margin-top:0}
+dd{margin:2px 0 0;color:var(--muted)}
+.sw{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}
+.sw span{width:28px;height:28px;border-radius:7px;border:1px solid var(--line)}
+.hint{position:absolute;left:14px;bottom:12px;font-size:.85rem;color:var(--muted);background:var(--panel);border:1px solid var(--line);padding:6px 10px;border-radius:8px;pointer-events:none}
+@media (max-width:760px){
+  html,body{height:auto}
+  .app{grid-template-columns:1fr;height:auto}
+  main{order:1;height:60vh}
+  aside{order:2;border-right:0;border-top:1px solid var(--line)}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <h1>Sala de teleconsulta</h1>
+    <p class="sub">Estudo em 3D a partir da reunião com a Prof.ª Esther. Arraste para girar e role ou pince para aproximar.</p>
+
+    <h2>Vistas</h2>
+    <div class="views" role="group" aria-label="Vistas da câmera">
+      <button class="v" data-view="overview" aria-pressed="true">Visão geral</button>
+      <button class="v" data-view="plan" aria-pressed="false">Planta</button>
+      <button class="v" data-view="seat" aria-pressed="false">Da poltrona</button>
+      <button class="v" data-view="cam1" aria-pressed="false">Câmera 1 · TV/janela</button>
+      <button class="v" data-view="cam2" aria-pressed="false">Câmera 2 · TV/computador</button>
+      <button class="v" data-view="cam3" aria-pressed="false">Câmera 3 · porta/computador</button>
+      <button class="v" data-view="cam4" aria-pressed="false">Câmera 4 · porta/janela</button>
+    </div>
+
+    <h2>Ajustes</h2>
+    <label class="t"><input type="checkbox" id="dimsOn" checked> Mostrar medidas</label>
+    <label class="t"><input type="checkbox" id="wcOn" checked> Segundo lugar livre para cadeira de rodas</label>
+    <label class="t"><input type="checkbox" id="fovOn" checked> Mostrar campo de visão das câmeras</label>
+    <div class="range">
+      <div><label for="blind">Abertura da persiana</label><output id="blindOut">40%</output></div>
+      <input type="range" id="blind" min="0" max="100" value="40">
+    </div>
+
+    <h2>Programa</h2>
+    <dl>
+      <dt>Sala</dt><dd>Mínimo de 3,50 × 3,50 m, porta de 0,90 abrindo para fora e passagem livre de 0,90.</dd>
+      <dt>Poltronas</dt><dd>0,70 × 0,70, com o encosto a 1,50 m da TV e 2,00 m da parede da porta. Um dos lugares fica livre para a cadeira de rodas.</dd>
+      <dt>Intérprete</dt><dd>Uma cadeira menor ao lado das poltronas.</dd>
+      <dt>TV</dt><dd>42 polegadas, no centro da parede e na altura dos olhos.</dd>
+      <dt>Disposição</dt><dd>Janela e poltronas à esquerda; computador, ar-condicionado e porta à direita; espaço livre ao fundo.</dd>
+      <dt>Câmeras</dt><dd>Quatro câmeras a 2,50 m de altura, uma em cada canto (encontro das paredes), todas apontadas para as poltronas e a cadeira do intérprete.</dd>
+      <dt>Janela</dt><dd>Persiana regulável para manter uma meia-luz sem ofuscar a TV.</dd>
+      <dt>Iluminação e clima</dt><dd>Painel de LED 4000 K e ar-condicionado.</dd>
+      <dt>Acústica</dt><dd>Drywall até o teto com lã de rocha no miolo, ou parede de tijolo.</dd>
+      <dt>Corredor</dt><dd>Mínimo de 1,20. Com salas dos dois lados, 1,50 a 1,60. Um banco de 0,60 exige corredor mais largo.</dd>
+      <dt>Sala de espera</dt><dd>Jardim vertical com planta seca, sem terra.</dd>
+    </dl>
+
+    <h2>Paleta</h2>
+    <div class="sw" aria-label="Bege, areia, amarelo, verde claro, rosa, madeira e branco">
+      <span style="background:#EAE0CF"></span><span style="background:#D8C7A8"></span><span style="background:#E6CF8E"></span><span style="background:#C4D3B8"></span><span style="background:#E3B7AE"></span><span style="background:#B98B5E"></span><span style="background:#F5F3EE"></span>
+    </div>
+    <dl><dd>Piso em porcelanato areia ou bege; móveis brancos ou em madeira; painel de madeira, plantas artificiais e prateleira como decoração.</dd></dl>
+  </aside>
+  <main>
+    <div id="view"></div>
+    <div class="hint">Arraste para girar, role para aproximar</div>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+const host=document.getElementById('view');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+renderer.outputEncoding=THREE.sRGBEncoding;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.05;
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+host.appendChild(renderer.domElement);
+
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(45,1,0.05,100);
+const controls=new THREE.OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true;controls.dampingFactor=0.08;
+controls.maxPolarAngle=Math.PI*0.495;controls.minDistance=0.3;controls.maxDistance=16;
+
+function setBg(){
+  const v=getComputedStyle(document.documentElement).getPropertyValue('--scene').trim();
+  scene.background=new THREE.Color(v||'#E7E4D9');
+}
+setBg();
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',setBg);}catch(e){}
+new MutationObserver(setBg).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+const H=2.7,T=0.1,R=1.75;
+const mat=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.85,metalness:0},o||{}));
+const C={
+  wall:mat(0xEAE0CF),wallG:mat(0xC4D3B8),white:mat(0xF5F3EE,{roughness:.6}),
+  wood:mat(0xB98B5E,{roughness:.7}),woodD:mat(0x7E5A3B,{roughness:.8}),
+  pink:mat(0xE3B7AE),green:mat(0xAFC3A2),yellow:mat(0xE6CF8E),sand:mat(0xD8C7A8),
+  dark:mat(0x2B2F33,{roughness:.4}),metal:mat(0x9AA0A6,{roughness:.4,metalness:.6}),
+  leaf:mat(0x7F9E77),leaf2:mat(0x9AB590)
+};
+function box(w,h,d,m,x,y,z,p){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;(p||scene).add(o);return o;}
+function cyl(rt,rb,h,m,x,y,z,p,seg){const o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg||20),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;(p||scene).add(o);return o;}
+
+/* Piso em porcelanato */
+function tileTex(base,grout,rx,ry){
+  const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');
+  g.fillStyle=base;g.fillRect(0,0,256,256);
+  for(let i=0;i<900;i++){g.fillStyle='rgba(120,100,70,'+(Math.random()*0.05).toFixed(3)+')';g.fillRect(Math.random()*256,Math.random()*256,2,2);}
+  g.strokeStyle=grout;g.lineWidth=3;g.strokeRect(0,0,256,256);
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t;
+}
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(2*R,2*R),mat(0xffffff,{map:tileTex('#DCCBAC','#C7B492',3.9,3.9),roughness:.35}));
+floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+
+/* Paredes (somem quando a câmera está do lado de fora delas) */
+const walls=[];
+function wallGroup(axis,value,sign){const g=new THREE.Group();scene.add(g);walls.push({g,axis,value,sign});return g;}
+
+const wF=wallGroup('z',-R,-1);
+box(2*R+2*T,H,T,C.wallG,0,H/2,-R-T/2,wF);
+
+const wL=wallGroup('x',-R,-1);
+const wx=-R-T/2,wz0=-0.95,wz1=0.25,wy0=1.0,wy1=2.1;
+box(T,wy0,2*R,C.wall,wx,wy0/2,0,wL);
+box(T,H-wy1,2*R,C.wall,wx,(H+wy1)/2,0,wL);
+box(T,wy1-wy0,wz0+R,C.wall,wx,(wy0+wy1)/2,(-R+wz0)/2,wL);
+box(T,wy1-wy0,R-wz1,C.wall,wx,(wy0+wy1)/2,(wz1+R)/2,wL);
+const glassMat=new THREE.MeshStandardMaterial({color:0xCFE3EA,emissive:0xBFD9E6,emissiveIntensity:.5,transparent:true,opacity:.55,roughness:.1});
+const glass=new THREE.Mesh(new THREE.BoxGeometry(0.02,wy1-wy0,wz1-wz0),glassMat);
+glass.position.set(wx,(wy0+wy1)/2,(wz0+wz1)/2);wL.add(glass);
+box(0.16,0.03,wz1-wz0+0.1,C.white,-R+0.02,wy0-0.015,(wz0+wz1)/2,wL);
+
+const wR=wallGroup('x',R,1);
+box(T,H,2*R,C.wall,R+T/2,H/2,0,wR);
+
+const wB=wallGroup('z',R,1);
+const zB=R+T/2,dX0=0.6,dX1=1.5,dH=2.1;
+box(dX0+R+T,H,T,C.wall,(-R-T+dX0)/2,H/2,zB,wB);
+box(R+T-dX1,H,T,C.wall,(dX1+R+T)/2,H/2,zB,wB);
+box(dX1-dX0,H-dH,T,C.wall,(dX0+dX1)/2,(H+dH)/2,zB,wB);
+box(0.04,dH,T+0.02,C.white,dX0+0.02,dH/2,zB,wB);
+box(0.04,dH,T+0.02,C.white,dX1-0.02,dH/2,zB,wB);
+box(dX1-dX0,0.04,T+0.02,C.white,(dX0+dX1)/2,dH-0.02,zB,wB);
+
+/* Porta abrindo para fora */
+const pivot=new THREE.Group();pivot.position.set(dX1-0.04,0,R+T);scene.add(pivot);
+box(0.84,2.04,0.04,mat(0xD9C3A0,{roughness:.7}),-0.42,1.03,0.02,pivot);
+box(0.12,0.02,0.02,C.metal,-0.74,1.0,0.055,pivot);
+box(0.12,0.02,0.02,C.metal,-0.74,1.0,-0.015,pivot);
+pivot.rotation.y=THREE.MathUtils.degToRad(72);
+
+/* Corredor com banco */
+const corrD=2.1,corrZ0=R+T;
+const cf=new THREE.Mesh(new THREE.PlaneGeometry(4.6,corrD),mat(0xffffff,{map:tileTex('#D6C4A4','#C2AE8C',5.1,2.3),roughness:.35}));
+cf.rotation.x=-Math.PI/2;cf.position.set(0,0,corrZ0+corrD/2);cf.receiveShadow=true;scene.add(cf);
+const wC=wallGroup('z',corrZ0+corrD,1);
+box(4.6,H,T,C.wall,0,H/2,corrZ0+corrD+T/2,wC);
+box(1.8,0.05,0.56,C.wood,-0.9,0.45,corrZ0+corrD-0.3);
+box(0.04,0.42,0.5,C.white,-1.7,0.21,corrZ0+corrD-0.3);
+box(0.04,0.42,0.5,C.white,-0.1,0.21,corrZ0+corrD-0.3);
+
+/* Teto, LED 4000 K e luzes */
+const ceil=new THREE.Mesh(new THREE.PlaneGeometry(2*R,2*R),mat(0xF7F5F0));
+ceil.rotation.x=Math.PI/2;ceil.position.y=H;ceil.receiveShadow=true;scene.add(ceil);
+box(0.62,0.02,0.62,new THREE.MeshStandardMaterial({color:0xffffff,emissive:0xFFE6CC,emissiveIntensity:1}),0,H-0.011,0).castShadow=false;
+const led=new THREE.PointLight(0xFFE3C8,0.85,9,1.6);led.position.set(0,H-0.18,0);
+led.castShadow=true;led.shadow.mapSize.set(1024,1024);led.shadow.bias=-0.002;scene.add(led);
+scene.add(new THREE.HemisphereLight(0xFFFFFF,0xD8C7A8,0.55));
+const sun=new THREE.DirectionalLight(0xDDEEFF,0.5);
+sun.position.set(-4.5,3.0,-0.35);sun.target.position.set(0.6,0,-0.35);scene.add(sun.target);
+sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+Object.assign(sun.shadow.camera,{left:-3,right:3,top:3,bottom:-3,near:0.5,far:12});scene.add(sun);
+
+/* Persiana regulável */
+const slats=[],nS=22,blindX=-R+0.06;
+for(let i=0;i<nS;i++){
+  slats.push(box(0.055,0.004,wz1-wz0+0.04,C.white,blindX,wy1-0.05-i*((wy1-wy0-0.08)/(nS-1)),(wz0+wz1)/2));
+}
+box(0.07,0.05,wz1-wz0+0.06,C.white,blindX,wy1+0.02,(wz0+wz1)/2);
+
+/* Painel de madeira, rack e TV */
+box(1.8,2.4,0.015,C.woodD,0,1.2,-R+0.008);
+for(let i=0;i<20;i++) box(0.06,2.4,0.03,C.wood,-0.855+i*0.09,1.2,-R+0.03);
+box(1.4,0.18,0.35,C.white,0,0.45,-R+0.22);
+box(0.95,0.55,0.04,C.dark,0,1.2,-R+0.07);
+box(0.1,0.03,0.04,C.dark,0,1.49,-R+0.07);
+function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();}
+(function(){
+  const c=document.createElement('canvas');c.width=512;c.height=288;const g=c.getContext('2d');
+  const gr=g.createLinearGradient(0,0,0,288);gr.addColorStop(0,'#58707E');gr.addColorStop(1,'#34444F');
+  g.fillStyle=gr;g.fillRect(0,0,512,288);
+  g.fillStyle='#E9DCCB';g.beginPath();g.arc(256,122,44,0,Math.PI*2);g.fill();
+  g.beginPath();g.ellipse(256,288,118,96,0,Math.PI,0);g.fill();
+  g.fillStyle='#F5F3EE';g.beginPath();g.ellipse(256,288,62,80,0,Math.PI,0);g.fill();
+  g.fillStyle='#8FA886';rr(g,388,192,104,76,10);g.fill();
+  g.fillStyle='rgba(255,255,255,.9)';g.font='700 22px system-ui, sans-serif';g.fillText('Teleconsulta',22,38);
+  const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;
+  const s=new THREE.Mesh(new THREE.PlaneGeometry(0.91,0.51),new THREE.MeshStandardMaterial({color:0x000000,emissive:0xffffff,emissiveMap:t,emissiveIntensity:.9,roughness:.3}));
+  s.position.set(0,1.2,-R+0.091);scene.add(s);
+})();
+
+/* Prateleira com objetos */
+box(0.6,0.03,0.22,C.wood,-1.3,1.45,-R+0.11);
+box(0.04,0.22,0.16,C.pink,-1.52,1.575,-R+0.1);
+box(0.04,0.2,0.16,C.green,-1.475,1.565,-R+0.1);
+box(0.04,0.24,0.16,C.sand,-1.43,1.585,-R+0.1);
+cyl(0.05,0.04,0.14,C.white,-1.15,1.535,-R+0.11);
+
+/* Plantas artificiais */
+function plant(x,y,z,s,seed){
+  const g=new THREE.Group();g.position.set(x,y,z);scene.add(g);
+  cyl(0.15*s,0.11*s,0.32*s,C.sand,0,0.16*s,0,g);
+  const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+  for(let i=0;i<16;i++){
+    const l=new THREE.Mesh(new THREE.SphereGeometry(0.09*s,10,8),i%2?C.leaf:C.leaf2);
+    const a=rnd()*Math.PI*2,r=rnd()*0.15*s;
+    l.position.set(Math.cos(a)*r,0.38*s+rnd()*0.62*s,Math.sin(a)*r);
+    l.scale.set(1,1.9,0.35);l.rotation.set(rnd()-.5,rnd()*3,rnd()-.5);l.castShadow=true;g.add(l);
+  }
+}
+plant(-1.42,0,1.42,1.35,11);
+plant(0.52,0.54,-R+0.2,0.42,5);
+cyl(0.03,0.03,0.08,C.white,-1.15,1.64,-R+0.11);
+
+/* Poltronas */
+function armchair(m){
+  const g=new THREE.Group();
+  [[-.29,-.26],[.29,-.26],[-.29,.26],[.29,.26]].forEach(p=>cyl(.02,.015,.14,C.wood,p[0],.07,p[1],g,8));
+  box(.7,.2,.62,m,0,.24,.02,g);
+  box(.56,.08,.52,m,0,.38,-.02,g);
+  box(.7,.48,.14,m,0,.58,.28,g);
+  box(.1,.22,.62,m,-.3,.45,.02,g);box(.1,.22,.62,m,.3,.45,.02,g);
+  scene.add(g);return g;
+}
+const chairA=armchair(C.pink);chairA.position.set(-0.65,0,-0.6);
+const chairB=armchair(C.green);chairB.position.set(0.15,0,-0.6);
+
+/* Cadeira de rodas + módulo de referência */
+function wheelchair(){
+  const g=new THREE.Group();const st=mat(0x55606B);
+  box(.44,.05,.44,st,0,.5,0,g);box(.44,.42,.04,st,0,.76,.22,g);
+  [-1,1].forEach(s=>{
+    const w=new THREE.Mesh(new THREE.TorusGeometry(.29,.022,10,36),C.dark);w.rotation.y=Math.PI/2;w.position.set(s*.27,.31,.06);w.castShadow=true;g.add(w);
+    const cw=new THREE.Mesh(new THREE.TorusGeometry(.06,.015,8,16),C.dark);cw.rotation.y=Math.PI/2;cw.position.set(s*.2,.075,-.26);g.add(cw);
+    box(.025,.45,.025,C.metal,s*.21,.3,-.2,g);
+    box(.03,.03,.4,C.metal,s*.24,.66,0,g);
+    box(.025,.5,.025,C.metal,s*.21,.75,.23,g);
+  });
+  box(.36,.02,.14,C.metal,0,.12,-.33,g);
+  const mod=new THREE.Mesh(new THREE.PlaneGeometry(.8,1.2),new THREE.MeshBasicMaterial({color:0x4F7FB8,transparent:true,opacity:.28,depthWrite:false}));
+  mod.rotation.x=-Math.PI/2;mod.position.set(0,.006,0);g.add(mod);
+  scene.add(g);return g;
+}
+const wc=wheelchair();wc.position.set(0.15,0,-0.55);
+
+/* Cadeira do intérprete */
+(function(){
+  const g=new THREE.Group();
+  [[-.18,-.18],[.18,-.18],[-.18,.18],[.18,.18]].forEach(p=>cyl(.015,.015,.43,C.wood,p[0],.215,p[1],g,8));
+  box(.42,.05,.42,C.yellow,0,.455,0,g);
+  cyl(.015,.015,.4,C.wood,-.18,.68,.19,g,8);cyl(.015,.015,.4,C.wood,.18,.68,.19,g,8);
+  box(.42,.24,.03,C.wood,0,.74,.2,g);
+  g.position.set(0.85,0,-0.55);g.rotation.y=0.5;scene.add(g);
+})();
+
+/* Mesa com computador e ar-condicionado */
+box(0.55,0.03,1.1,C.white,R-0.275,0.745,-0.9);
+box(0.5,0.73,0.03,C.wood,R-0.275,0.365,-1.43);
+box(0.5,0.73,0.03,C.wood,R-0.275,0.365,-0.37);
+box(0.06,0.3,0.06,C.dark,R-0.18,0.9,-0.9);
+box(0.03,0.36,0.58,C.dark,R-0.2,1.12,-0.9);
+(function(){const s=new THREE.Mesh(new THREE.PlaneGeometry(0.54,0.32),new THREE.MeshStandardMaterial({color:0x000000,emissive:0x9FC0CF,emissiveIntensity:.8}));
+  s.rotation.y=-Math.PI/2;s.position.set(R-0.216,1.12,-0.9);scene.add(s);})();
+box(0.14,0.015,0.42,mat(0xDADADA),R-0.4,0.77,-0.9);
+box(0.22,0.3,0.9,C.white,R-0.11,2.35,0.35);
+box(0.01,0.02,0.8,mat(0xBDBDBD),R-0.225,2.24,0.35);
+
+/* Medidas */
+const dims=new THREE.Group();scene.add(dims);
+const lineMat=new THREE.LineBasicMaterial({color:0x3E5B45});
+function label(text,x,y,z,s){
+  const c=document.createElement('canvas');const g=c.getContext('2d');
+  const f='700 44px "Atkinson Hyperlegible", system-ui, sans-serif';
+  g.font=f;const w=Math.ceil(g.measureText(text).width)+40;c.width=w;c.height=72;
+  g.font=f;g.fillStyle='rgba(250,248,242,.95)';rr(g,0,0,w,72,18);g.fill();
+  g.fillStyle='#2E3A31';g.textBaseline='middle';g.fillText(text,20,38);
+  const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true}));
+  const k=(s||1)*0.0042;sp.scale.set(w*k,72*k,1);sp.position.set(x,y,z);sp.renderOrder=10;dims.add(sp);return sp;
+}
+function dim(a,b,text,s){
+  const A=new THREE.Vector3(a[0],a[1],a[2]),B=new THREE.Vector3(b[0],b[1],b[2]);
+  dims.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([A,B]),lineMat));
+  const d=B.clone().sub(A).normalize();const perp=new THREE.Vector3(-d.z,0,d.x).multiplyScalar(.07);
+  [A,B].forEach(P=>dims.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([P.clone().add(perp),P.clone().sub(perp)]),lineMat)));
+  const m=A.clone().add(B).multiplyScalar(.5);return label(text,m.x,m.y+.08,m.z,s);
+}
+dim([-R,H+.1,-R-.25],[R,H+.1,-R-.25],'3,50 m');
+dim([-R-.25,H+.1,-R],[-R-.25,H+.1,R],'3,50 m');
+dim([-1.25,.02,-R],[-1.25,.02,-.25],'1,50 até a TV',.85);
+dim([-1.25,.02,-.25],[-1.25,.02,R],'2,00 até a porta',.85);
+dim([-2.05,.02,corrZ0],[-2.05,.02,corrZ0+1.5],'corredor 1,50 livre',.85);
+dim([-2.05,.02,corrZ0+1.5],[-2.05,.02,corrZ0+2.1],'banco 0,60',.75);
+const pass=new THREE.Mesh(new THREE.PlaneGeometry(0.9,2.0),new THREE.MeshBasicMaterial({color:0x6F8E68,transparent:true,opacity:.25,depthWrite:false}));
+pass.rotation.x=-Math.PI/2;pass.position.set(1.05,.005,0.75);dims.add(pass);
+label('passagem 0,90',1.05,.12,0.95,.8);
+label('porta 0,90, abre para fora',1.05,2.35,R-.05,.8);
+label('TV 42″',0,1.63,-R+.1,.85);
+label('poltrona 0,70 × 0,70',-0.65,1.05,-0.6,.75);
+label('intérprete',0.85,1.0,-0.55,.75);
+label('computador',R-.28,1.5,-0.9,.75);
+label('ar-condicionado',R-.3,2.62,0.35,.75);
+label('persiana regulável',-R+.12,2.3,-0.35,.75);
+label('LED 4000 K',0,H-.12,0,.75);
+const wcLabel=label('cadeira de rodas, módulo 0,80 × 1,20',0.15,1.12,-0.55,.75);
+(function(){
+  const pts=[],hx=dX1-0.04,hz=R+T;
+  for(let i=0;i<=24;i++){const a=i/24*Math.PI/2;pts.push(new THREE.Vector3(hx-0.86*Math.cos(a),.01,hz+0.86*Math.sin(a)));}
+  const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineDashedMaterial({color:0x3E5B45,dashSize:.05,gapSize:.035}));
+  l.computeLineDistances();dims.add(l);
+})();
+
+/* Câmeras: uma em cada parede, focadas nas cadeiras */
+const camTarget=new THREE.Vector3(0.1,0.6,-0.58);
+const camY=2.5,camFov=36*Math.PI/180;
+const camDefs=[
+  {n:1,wall:scene,pos:[-R,camY,-R],nrm:[1,1]},
+  {n:2,wall:scene,pos:[R,camY,-R],nrm:[-1,1]},
+  {n:3,wall:scene,pos:[R,camY,R],nrm:[-1,-1]},
+  {n:4,wall:scene,pos:[-R,camY,R],nrm:[1,-1]}
+];
+const camMatBody=mat(0xF5F3EE,{roughness:.45});
+const camMatLens=mat(0x15181A,{roughness:.2,metalness:.3});
+const camMatGlass=new THREE.MeshStandardMaterial({color:0x0A1A2A,emissive:0x2F6FB0,emissiveIntensity:.8,roughness:.1});
+const camMatLed=new THREE.MeshBasicMaterial({color:0xE04B3F});
+const fovGroup=new THREE.Group();scene.add(fovGroup);
+const camViews={};
+camDefs.forEach(d=>{
+  const sx=d.nrm[0],sz=d.nrm[1],k=Math.SQRT1_2,P=new THREE.Vector3(d.pos[0],d.pos[1],d.pos[2]);
+  const nx=sx*k,nz=sz*k,ang=Math.atan2(sx,sz);
+  /* suporte de canto */
+  const pl=box(0.12,0.12,0.02,camMatBody,P.x+nx*0.06,P.y,P.z+nz*0.06,d.wall);pl.rotation.y=ang;
+  const ar=box(0.04,0.04,0.12,camMatBody,P.x+nx*0.12,P.y,P.z+nz*0.12,d.wall);ar.rotation.y=ang;
+  /* corpo da câmera */
+  const cg=new THREE.Group();cg.position.set(P.x+nx*0.2,P.y,P.z+nz*0.2);
+  box(0.1,0.1,0.22,camMatBody,0,0,0.04,cg);
+  box(0.12,0.015,0.2,camMatBody,0,0.06,0.07,cg);
+  const lens=cyl(0.04,0.04,0.06,camMatLens,0,0,0.17,cg,20);lens.rotation.x=Math.PI/2;
+  const gl=cyl(0.028,0.028,0.01,camMatGlass,0,0,0.202,cg,20);gl.rotation.x=Math.PI/2;
+  const led=new THREE.Mesh(new THREE.SphereGeometry(0.008,8,8),camMatLed);led.position.set(0.035,0.035,0.151);cg.add(led);
+  d.wall.add(cg);cg.lookAt(camTarget);
+  /* campo de visão */
+  const lensW=new THREE.Vector3(0,0,0.2).applyMatrix4(cg.matrixWorld.clone().compose(cg.position,cg.quaternion,new THREE.Vector3(1,1,1)));
+  const L=lensW.distanceTo(camTarget),r=L*Math.tan(camFov/2);
+  const cg0=new THREE.ConeGeometry(r,L,32,1,true);cg0.translate(0,-L/2,0);cg0.rotateX(-Math.PI/2);
+  const cone=new THREE.Mesh(cg0,new THREE.MeshBasicMaterial({color:0x4F7FB8,transparent:true,opacity:.1,side:THREE.DoubleSide,depthWrite:false}));
+  const wire=new THREE.Mesh(cg0,new THREE.MeshBasicMaterial({color:0x4F7FB8,transparent:true,opacity:.3,wireframe:true,depthWrite:false}));
+  [cone,wire].forEach(m=>{m.position.copy(lensW);m.lookAt(camTarget);fovGroup.add(m);});
+  const dir=camTarget.clone().sub(lensW).normalize();
+  camViews['cam'+d.n]={p:[lensW.x+dir.x*0.3,lensW.y+dir.y*0.3,lensW.z+dir.z*0.3],t:[camTarget.x,camTarget.y,camTarget.z]};
+  label('câmera '+d.n,P.x+nx*0.2,P.y+0.2,P.z+nz*0.2,.75);
+});
+/* marca no chão do ponto de foco */
+(function(){
+  const m=new THREE.Mesh(new THREE.RingGeometry(0.9,0.95,48),new THREE.MeshBasicMaterial({color:0x4F7FB8,transparent:true,opacity:.45,depthWrite:false,side:THREE.DoubleSide}));
+  m.rotation.x=-Math.PI/2;m.position.set(camTarget.x,.008,camTarget.z);m.scale.set(1.25,1,1);fovGroup.add(m);
+})();
+
+/* Controles da interface */
+const dimsOn=document.getElementById('dimsOn'),wcOn=document.getElementById('wcOn'),fovOn=document.getElementById('fovOn');
+function applyToggles(){
+  dims.visible=dimsOn.checked;
+  wc.visible=wcOn.checked;chairB.visible=!wcOn.checked;
+  wcLabel.visible=wcOn.checked;
+  fovGroup.visible=fovOn.checked;
+}
+dimsOn.addEventListener('change',applyToggles);wcOn.addEventListener('change',applyToggles);fovOn.addEventListener('change',applyToggles);applyToggles();
+
+const blind=document.getElementById('blind'),blindOut=document.getElementById('blindOut');
+function setBlind(){
+  const v=+blind.value,open=v/100;
+  slats.forEach(s=>{s.rotation.z=(1-open)*1.35;});
+  sun.intensity=.1+.9*open;glassMat.emissiveIntensity=.15+.55*open;
+  blindOut.textContent=v+'%';
+}
+blind.addEventListener('input',setBlind);setBlind();
+
+const views={
+  overview:{p:[4.6,5.0,5.9],t:[0,.7,.3]},
+  plan:{p:[0,9.6,1.12],t:[0,0,1.1]},
+  seat:{p:[-.65,1.18,-.42],t:[0,1.15,-R]}
+};
+Object.assign(views,camViews);
+let anim=null;
+function go(name,instant){
+  const v=views[name];const P=new THREE.Vector3(v.p[0],v.p[1],v.p[2]),Tg=new THREE.Vector3(v.t[0],v.t[1],v.t[2]);
+  if(reduce||instant){camera.position.copy(P);controls.target.copy(Tg);controls.update();anim=null;return;}
+  anim={p0:camera.position.clone(),t0:controls.target.clone(),p1:P,t1:Tg,s:performance.now()};
+}
+document.querySelectorAll('button.v').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('button.v').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  go(b.dataset.view);
+}));
+go('overview',true);
+
+function resize(){
+  const w=host.clientWidth||1,h=host.clientHeight||1;
+  renderer.setSize(w,h);camera.aspect=w/h;
+  camera.fov=w/h<1?60:45;camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(host);resize();
+
+function loop(now){
+  if(anim){
+    let k=Math.min(1,(now-anim.s)/900);
+    k=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+    camera.position.lerpVectors(anim.p0,anim.p1,k);controls.target.lerpVectors(anim.t0,anim.t1,k);
+    if(k>=1)anim=null;
+  }
+  controls.update();
+  walls.forEach(w=>{w.g.visible=!(w.sign*(camera.position[w.axis]-w.value)>0.001);});
+  renderer.render(scene,camera);
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
