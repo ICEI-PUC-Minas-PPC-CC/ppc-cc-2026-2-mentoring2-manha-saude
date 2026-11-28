@@ -17,10 +17,12 @@ Discutido.
 Discutido.
 
 **5)Apresentar a proposta final ao professor Fabiano:**
+
  Reunião realizada na sexta-feira, dia 27/11, às 9h30, com as alunas Nadya, Amanda, Ana Letícia e Lana, e com o comparecimento do professor Udo.
  Foi feita a apresentação ao professor Fabiano sobre o projeto, desde a cabine até os materiais de hardware, software e o atendimento. Ele disse que o trabalho está bom e sugeriu colocar quatro câmeras com zoom na sala da cabine na UBS, para que o médico consiga diagnosticar melhor o paciente. A ideia é focar mais nessa parte, já que os equipamentos da sala do médico na PUC já estão adequados.
 
  **6) Organizar os registros finais do projeto:**
+ 
  Slide feito Upload.
  
  
