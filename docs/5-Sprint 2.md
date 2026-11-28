@@ -9,13 +9,21 @@ Discutido.
 Discutido.
 
 **3)Consolidar o fluxo proposto para a teleconsulta:**
+<img width="1500" height="1691" alt="fluxograma_teleconsulta" src="https://github.com/user-attachments/assets/8b00dbb7-bd30-43da-bda6-5291c63dd07b" />
 
-Discutido.
 
-**1)Elaborar uma síntese da proposta:**
+**4)Elaborar uma síntese da proposta:**
 
 Discutido.
 
 **5)Apresentar a proposta final ao professor Fabiano:**
-  Slide utilizado para apreentar ao Fabiano:
+ Reunião realizada na sexta-feira, dia 27/11, às 9h30, com as alunas Nadya, Amanda, Ana Letícia e Lana, e com o comparecimento do professor Udo.
+ Foi feita a apresentação ao professor Fabiano sobre o projeto, desde a cabine até os materiais de hardware, software e o atendimento. Ele disse que o trabalho está bom e sugeriu colocar quatro câmeras com zoom na sala da cabine na UBS, para que o médico consiga diagnosticar melhor o paciente. A ideia é focar mais nessa parte, já que os equipamentos da sala do médico na PUC já estão adequados.
+
+ **6) Organizar os registros finais do projeto:**
+ Slide feito Upload.
+ 
+ 
+
+ 
   
