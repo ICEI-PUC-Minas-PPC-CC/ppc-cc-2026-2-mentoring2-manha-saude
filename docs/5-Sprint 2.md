@@ -25,8 +25,9 @@ Discutido.
 
  Sala atualizada:
 
- https://claude.ai/artifact/RirrrJyZXKZt2CyP8bMxxE
+ https://claude.ai/artifact/PDcXvqbjdtUSkQ1S6u1KCy
 
+ 
  **6) Organizar os registros finais do projeto:**
  
  Slide feito Upload.
