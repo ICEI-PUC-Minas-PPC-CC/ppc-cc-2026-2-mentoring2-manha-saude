@@ -23,10 +23,28 @@ Discutido.
  Reunião realizada na sexta-feira, dia 27/11, às 9h30, com as alunas Nadya, Amanda, Ana Letícia e Lana, e com o comparecimento do professor Udo.
  Foi feita a apresentação ao professor Fabiano sobre o projeto, desde a cabine até os materiais de hardware, software e o atendimento. Ele disse que o trabalho está bom e sugeriu colocar quatro câmeras com zoom na sala da cabine na UBS, para que o médico consiga diagnosticar melhor o paciente. A ideia é focar mais nessa parte, já que os equipamentos da sala do médico na PUC já estão adequados.
 
+ Sala atualizada:
+
+ https://claude.ai/artifact/RirrrJyZXKZt2CyP8bMxxE
+
  **6) Organizar os registros finais do projeto:**
  
  Slide feito Upload.
  
+ Documento de recursos atualizado.
+ 
+ Fotos da Reunião.
+
+ 
+ <img width="4000" height="3000" alt="20261127_093526" src="https://github.com/user-attachments/assets/85302f3e-9666-4dfb-8c47-3d2622544252" />
+
+
+ <img width="4000" height="3000" alt="20261127_093553" src="https://github.com/user-attachments/assets/a03516a7-3b51-4f60-bf84-b93b69bc471c" />
+
+ <img width="4000" height="3000" alt="20261127_093553" src="https://github.com/user-attachments/assets/8ea887b9-6a24-47df-82b8-4595061ab7bd" />
+
+
+
  
 
  
