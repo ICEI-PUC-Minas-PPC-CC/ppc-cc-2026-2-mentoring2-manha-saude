@@ -2,7 +2,8 @@
 
 **1)Elaborar a proposta final dos ambientes de teleconsulta**
 
-Discutido.
+Cenário 1(sala do médico):<img width="1290" height="900" alt="cenario" src="https://github.com/user-attachments/assets/d74bb7e8-20f5-4a17-b9fc-c3c782dfae6e" />
+
 
 **2)Consolidar os recursos e requisitos necessários:**
 
