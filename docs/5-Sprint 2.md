@@ -41,7 +41,8 @@ Discutido.
 
  <img width="4000" height="3000" alt="20261127_093553" src="https://github.com/user-attachments/assets/a03516a7-3b51-4f60-bf84-b93b69bc471c" />
 
- <img width="4000" height="3000" alt="20261127_093553" src="https://github.com/user-attachments/assets/8ea887b9-6a24-47df-82b8-4595061ab7bd" />
+<img width="4000" height="3000" alt="20261127_095434" src="https://github.com/user-attachments/assets/917d7b64-ef86-4a04-82e5-28a9a3d50d50" />
+
 
 
 
