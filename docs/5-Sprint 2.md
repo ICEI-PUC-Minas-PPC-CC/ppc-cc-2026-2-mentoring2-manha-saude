@@ -3,6 +3,7 @@
 **1)Elaborar a proposta final dos ambientes de teleconsulta**
 
 Cenário 1(sala do médico):<img width="1290" height="900" alt="cenario" src="https://github.com/user-attachments/assets/d74bb7e8-20f5-4a17-b9fc-c3c782dfae6e" />
+Cenário 2(Cabine de teleconsulta):<img width="1350" height="1080" alt="planta-final-cabine-ubs" src="https://github.com/user-attachments/assets/fedb96cd-b917-43a6-acc2-188355c29d07" />
 
 
 **2)Consolidar os recursos e requisitos necessários:**
