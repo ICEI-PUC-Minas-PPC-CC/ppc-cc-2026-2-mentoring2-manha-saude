@@ -8,43 +8,73 @@ Cenário 2(Cabine de teleconsulta):<img width="1350" height="1080" alt="planta-f
 
 **2)Consolidar os recursos e requisitos necessários:**
 
-O que já existe ou foi confirmado
-Óculos de realidade virtual Meta Quest 3S: R$ 2.699,00.
-Notebook da estação do médico.
-O que seria necessário providenciar
+Levantamento de Equipamentos e Infraestrutura para Teleconsulta
+
+1. Equipamentos já existentes ou confirmados
+
+* Óculos de realidade virtual Meta Quest 3S: R$ 2.699,00.
+* Notebook da estação do médico.
+
+⸻
+
+2. Equipamentos necessários
+
 Cenário 1 – Sala de UBS com realidade virtual
 
-Quatro webcams UHD 4K com controle remoto W12s: R$ 1.324,00.
-Notebook Lenovo ThinkPad T14 para a UBS: R$ 2.399,00.
-Headset Dell WH3024: R$ 470,00.
-Duas webcams Ugreen 1080p CM678 para a estação do médico: R$ 360,00, ou câmera 3D Stereolabs ZED 2i: R$ 2.800,00.
-Subtotal do cenário 1:
+Equipamento	Valor
+Quatro webcams UHD 4K com controle remoto W12s	R$ 1.324,00
+Notebook Lenovo ThinkPad T14 para a UBS	R$ 2.399,00
+Headset Dell WH3024	R$ 470,00
+Duas webcams Ugreen 1080p CM678 para a estação do médico	R$ 360,00
+OU câmera 3D Stereolabs ZED 2i	R$ 2.800,00
 
-Utilizando duas webcams Ugreen na estação médica: R$ 4.553,00.
-Utilizando a câmera 3D Stereolabs ZED 2i: R$ 6.993,00.
+Subtotais do cenário 1:
+
+* Utilizando duas webcams Ugreen na estação médica: R$ 4.553,00.
+* Utilizando a câmera 3D Stereolabs ZED 2i: R$ 6.993,00.
+
+⸻
+
 Cenário 2 – Sala de UBS tradicional
 
-Smart TV LG 43" NANO 4K: R$ 2.248,00.
-Quatro webcams UHD 4K com controle remoto W12s: R$ 1.324,00.
-Notebook Lenovo ThinkPad T14 para a UBS: R$ 2.399,00.
-Headset Logitech H390 USB: R$ 270,00.
-Webcam Ugreen 1080p Full HD CM678 para a estação do médico: R$ 180,00.
-Headset Dell WH3024: R$ 470,00.
-Subtotal do cenário 2: R$ 6.891,00.
+Equipamento	Valor
+Smart TV LG 43” NANO 4K	R$ 2.248,00
+Quatro webcams UHD 4K com controle remoto W12s	R$ 1.324,00
+Notebook Lenovo ThinkPad T14 para a UBS	R$ 2.399,00
+Headset Logitech H390 USB	R$ 270,00
+Webcam Ugreen 1080p Full HD CM678 para a estação do médico	R$ 180,00
+Headset Dell WH3024	R$ 470,00
+Subtotal do cenário 2	R$ 6.891,00
 
-Acesso à internet:
+⸻
 
-Foi levantada a possibilidade de utilização de repetidor Wi-Fi 4G/5G, com estimativa de R$ 40,00 a R$ 450,00.
-O que ainda precisaria ser verificado em uma futura implantação
-Compatibilidade do notebook disponível com os equipamentos e programas utilizados.
-Compatibilidade dos óculos Meta Quest 3S com a proposta de teleconsulta.
-Definição entre utilizar duas webcams Ugreen ou a câmera 3D Stereolabs ZED 2i no cenário com realidade virtual.
-Possibilidade de utilizar e controlar as quatro câmeras durante a consulta.
-Qualidade e estabilidade da conexão com a internet.
-Definição da plataforma de videochamada.
-Confirmação dos preços dos equipamentos com os fornecedores.
-Verificação da estrutura física da UBS e da sala destinada ao médico.
-Necessidade de equipamentos complementares para garantir a qualidade do atendimento.
+3. Acesso à internet
+
+Foi levantada a possibilidade de utilização de um repetidor Wi-Fi 4G/5G, com estimativa de custo entre R$ 40,00 e R$ 450,00.
+
+⸻
+
+4. Pontos a verificar em uma futura implantação
+
+Antes da implementação da solução, será necessário avaliar os seguintes aspectos:
+
+* [ ]	Compatibilidade do notebook disponível com os equipamentos e programas utilizados.
+* [ ]	Compatibilidade dos óculos Meta Quest 3S com a proposta de teleconsulta.
+* [ ]	Definição entre utilizar duas webcams Ugreen ou a câmera 3D Stereolabs ZED 2i no cenário com realidade virtual.
+* [ ]	Possibilidade de utilizar e controlar as quatro câmeras simultaneamente durante a consulta.
+* [ ]	Qualidade e estabilidade da conexão com a internet.
+* [ ]	Definição da plataforma de videochamada.
+* [ ]	Confirmação dos preços dos equipamentos com os fornecedores.
+* [ ]	Verificação da estrutura física da UBS e da sala destinada ao médico.
+* [ ]	Identificação da necessidade de equipamentos complementares para garantir a qualidade do atendimento.
+
+⸻
+
+5. Considerações finais
+
+Foram levantados dois cenários possíveis para a estruturação do ambiente de teleconsulta: um utilizando realidade virtual e outro mantendo uma configuração tradicional para a sala da UBS.
+
+Os valores apresentados são estimativas iniciais e deverão ser confirmados com os fornecedores. Além disso, a implantação dependerá da realização de testes de compatibilidade, conectividade e funcionamento dos equipamentos, garantindo que toda a estrutura atenda às necessidades do atendimento remoto.
 **3)Consolidar o fluxo proposto para a teleconsulta:**
 <img width="1500" height="1691" alt="fluxograma_teleconsulta" src="https://github.com/user-attachments/assets/8b00dbb7-bd30-43da-bda6-5291c63dd07b" />
 
