@@ -33,15 +33,21 @@ Cenário 1 – Sala de UBS com realidade virtual
 
 Equipamento	Valor
 4 webcams UHD 4K W12s com controle remoto	R$ 1.324,00
+
 Notebook Lenovo ThinkPad T14	R$ 2.399,00
+
 Headset Dell WH3024	R$ 470,00
+
 2 webcams Ugreen 1080p CM678	R$ 360,00
+
 OU câmera 3D Stereolabs ZED 2i	R$ 2.800,00
 
 Subtotal:
 
 Configuração	Valor
+
 Com 2 webcams Ugreen	R$ 4.553,00
+
 Com câmera 3D Stereolabs ZED 2i	R$ 6.993,00
 
 ⸻
@@ -49,12 +55,19 @@ Com câmera 3D Stereolabs ZED 2i	R$ 6.993,00
 Cenário 2 – Sala de UBS tradicional
 
 Equipamento	Valor
+
 Smart TV LG 43” NANO 4K	R$ 2.248,00
+
 4 webcams UHD 4K W12s com controle remoto	R$ 1.324,00
+
 Notebook Lenovo ThinkPad T14	R$ 2.399,00
+
 Headset Logitech H390 USB	R$ 270,00
+
 Webcam Ugreen 1080p Full HD CM678	R$ 180,00
+
 Headset Dell WH3024	R$ 470,00
+
 TOTAL	R$ 6.891,00
 
 ⸻
@@ -62,6 +75,7 @@ TOTAL	R$ 6.891,00
 3. Acesso à internet
 
 Equipamento	Valor estimado
+
 Repetidor Wi-Fi 4G/5G	R$ 40,00 a R$ 450,00
 
 ⸻
