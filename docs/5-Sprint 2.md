@@ -145,6 +145,8 @@ a qualidade e a estabilidade da conexão com a internet;
 a definição da plataforma de videochamada;
 a estrutura física da UBS e da sala destinada ao médico;
 a necessidade de equipamentos complementares para garantir a qualidade do atendimento.
+
+
 Referências
 [1] PREFEITURA DE POÇOS DE CALDAS. Secretaria Municipal de Saúde. Faltas em consultas e exames preocupam: Saúde reforça o alerta à população sobre o alto índice de absenteísmo. Publicado em 13 nov. 2025. Disponível em: https://pocosdecaldas.mg.gov.br/noticias/faltas-em-consultas-e-exames-preocupam-saude-reforca-o-alerta-a-populacao-sobre-o-alto-indice-de-absenteismo/
 [2] SYED ST, GERBER BS, SHARP LK. Traveling towards disease: transportation barriers to health care access. J Community Health. 2013 Oct;38(5):976-93. doi: 10.1007/s10900-013-9681-1. PMID: 23543372; PMCID: PMC4265215. Disponível em: https://pmc.ncbi.nlm.nih.gov/articles/PMC4265215/. Acesso em: 02 set. 2026.
