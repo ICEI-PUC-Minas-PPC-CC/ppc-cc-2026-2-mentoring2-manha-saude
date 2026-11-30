@@ -9,7 +9,9 @@ Cenário 2(Cabine de teleconsulta):<img width="1350" height="1080" alt="planta-f
 **2)Consolidar os recursos e requisitos necessários:**
 
 O que já existe ou foi confirmado: 
+
 Óculos de realidade virtual Meta Quest 3S: R$ 2.699,00.
+
 Notebook da estação do médico.
 
 O que seria necessário providenciar
