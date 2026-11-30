@@ -17,21 +17,32 @@ Levantamento de Equipamentos e Infraestrutura para Teleconsulta
 
 ⸻
 
+Levantamento de Equipamentos e Infraestrutura para Teleconsulta
+
+1. Equipamentos já existentes ou confirmados
+
+Equipamento	Valor
+Óculos Meta Quest 3S	R$ 2.699,00
+Notebook da estação do médico	Já disponível
+
+⸻
+
 2. Equipamentos necessários
 
 Cenário 1 – Sala de UBS com realidade virtual
 
 Equipamento	Valor
-Quatro webcams UHD 4K com controle remoto W12s	R$ 1.324,00
-Notebook Lenovo ThinkPad T14 para a UBS	R$ 2.399,00
+4 webcams UHD 4K W12s com controle remoto	R$ 1.324,00
+Notebook Lenovo ThinkPad T14	R$ 2.399,00
 Headset Dell WH3024	R$ 470,00
-Duas webcams Ugreen 1080p CM678 para a estação do médico	R$ 360,00
+2 webcams Ugreen 1080p CM678	R$ 360,00
 OU câmera 3D Stereolabs ZED 2i	R$ 2.800,00
 
-Subtotais do cenário 1:
+Subtotal:
 
-* Utilizando duas webcams Ugreen na estação médica: R$ 4.553,00.
-* Utilizando a câmera 3D Stereolabs ZED 2i: R$ 6.993,00.
+Configuração	Valor
+Com 2 webcams Ugreen	R$ 4.553,00
+Com câmera 3D Stereolabs ZED 2i	R$ 6.993,00
 
 ⸻
 
@@ -39,29 +50,28 @@ Cenário 2 – Sala de UBS tradicional
 
 Equipamento	Valor
 Smart TV LG 43” NANO 4K	R$ 2.248,00
-Quatro webcams UHD 4K com controle remoto W12s	R$ 1.324,00
-Notebook Lenovo ThinkPad T14 para a UBS	R$ 2.399,00
+4 webcams UHD 4K W12s com controle remoto	R$ 1.324,00
+Notebook Lenovo ThinkPad T14	R$ 2.399,00
 Headset Logitech H390 USB	R$ 270,00
-Webcam Ugreen 1080p Full HD CM678 para a estação do médico	R$ 180,00
+Webcam Ugreen 1080p Full HD CM678	R$ 180,00
 Headset Dell WH3024	R$ 470,00
-Subtotal do cenário 2	R$ 6.891,00
+TOTAL	R$ 6.891,00
 
 ⸻
 
 3. Acesso à internet
 
-Foi levantada a possibilidade de utilização de um repetidor Wi-Fi 4G/5G, com estimativa de custo entre R$ 40,00 e R$ 450,00.
+Equipamento	Valor estimado
+Repetidor Wi-Fi 4G/5G	R$ 40,00 a R$ 450,00
 
 ⸻
 
 4. Pontos a verificar em uma futura implantação
 
-Antes da implementação da solução, será necessário avaliar os seguintes aspectos:
-
 * [ ]	Compatibilidade do notebook disponível com os equipamentos e programas utilizados.
 * [ ]	Compatibilidade dos óculos Meta Quest 3S com a proposta de teleconsulta.
-* [ ]	Definição entre utilizar duas webcams Ugreen ou a câmera 3D Stereolabs ZED 2i no cenário com realidade virtual.
-* [ ]	Possibilidade de utilizar e controlar as quatro câmeras simultaneamente durante a consulta.
+* [ ]	Definição entre utilizar duas webcams Ugreen ou a câmera 3D Stereolabs ZED 2i.
+* [ ]	Possibilidade de utilizar e controlar as quatro câmeras durante a consulta.
 * [ ]	Qualidade e estabilidade da conexão com a internet.
 * [ ]	Definição da plataforma de videochamada.
 * [ ]	Confirmação dos preços dos equipamentos com os fornecedores.
@@ -74,7 +84,10 @@ Antes da implementação da solução, será necessário avaliar os seguintes as
 
 Foram levantados dois cenários possíveis para a estruturação do ambiente de teleconsulta: um utilizando realidade virtual e outro mantendo uma configuração tradicional para a sala da UBS.
 
-Os valores apresentados são estimativas iniciais e deverão ser confirmados com os fornecedores. Além disso, a implantação dependerá da realização de testes de compatibilidade, conectividade e funcionamento dos equipamentos, garantindo que toda a estrutura atenda às necessidades do atendimento remoto.
+Os valores apresentados são estimativas iniciais e deverão ser confirmados com os fornecedores. A implantação dependerá de testes de compatibilidade, conectividade e funcionamento dos equipamentos.
+
+
+
 **3)Consolidar o fluxo proposto para a teleconsulta:**
 <img width="1500" height="1691" alt="fluxograma_teleconsulta" src="https://github.com/user-attachments/assets/8b00dbb7-bd30-43da-bda6-5291c63dd07b" />
 
